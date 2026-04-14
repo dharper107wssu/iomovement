@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consulting Growth Roadmap — BHP Collective</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --indigo-900: #1a1a3e;
+    --indigo-800: #252560;
+    --indigo-700: #3030a0;
+    --indigo-500: #5c5cbf;
+    --indigo-300: #9999dd;
+    --indigo-100: #e8e8f8;
+    --indigo-50:  #f4f4fc;
+    --amber-600:  #b36200;
+    --amber-400:  #e07b00;
+    --amber-200:  #ffd080;
+    --amber-50:   #fff8e8;
+    --coral-500:  #d45a3c;
+    --coral-200:  #f7c4b6;
+    --coral-50:   #fdf2ee;
+    --gold:       #c9973a;
+    --gold-light: #f0d9a8;
+    --text-primary: #12122a;
+    --text-secondary: #4a4a6a;
+    --text-muted: #8888aa;
+    --surface: #ffffff;
+    --surface-2: #f7f7fc;
+    --border: rgba(90,90,160,0.12);
+    --border-strong: rgba(90,90,160,0.25);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--indigo-900);
+    color: var(--text-primary);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--indigo-900);
+    padding: 72px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -120px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(92,92,191,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(201,151,58,0.10) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 5vw, 62px);
+    font-weight: 300;
+    color: #ffffff;
+    line-height: 1.12;
+    max-width: 720px;
+    margin-bottom: 16px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-sub {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.55);
+    max-width: 580px;
+    line-height: 1.7;
+    margin-bottom: 36px;
+  }
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hero-tag {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 14px;
+    border-radius: 99px;
+    background: rgba(255,255,255,0.07);
+    color: rgba(255,255,255,0.65);
+    border: 0.5px solid rgba(255,255,255,0.15);
+    letter-spacing: 0.02em;
+  }
+
+  /* POSITIONING PANEL */
+  .positioning {
+    background: var(--surface);
+    padding: 60px 48px;
+  }
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--indigo-500);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 400;
+    color: var(--indigo-900);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .section-title em { font-style: italic; color: var(--indigo-500); }
+  .section-intro {
+    font-size: 15px;
+    color: var(--text-secondary);
+    max-width: 700px;
+    line-height: 1.75;
+    margin-bottom: 40px;
+  }
+  .diff-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .diff-card {
+    background: var(--surface-2);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .diff-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--indigo-500);
+  }
+  .diff-card.amber::before { background: var(--amber-400); }
+  .diff-card.coral::before { background: var(--coral-500); }
+  .diff-card.gold::before  { background: var(--gold); }
+  .diff-icon {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+  .diff-card h3 {
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--indigo-900);
+    margin-bottom: 8px;
+    letter-spacing: 0.01em;
+  }
+  .diff-card p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  .reframe-box {
+    background: var(--indigo-50);
+    border: 0.5px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 28px 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .reframe-box h3 {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+  .reframe-list { list-style: none; }
+  .reframe-list li {
+    font-size: 13px;
+    color: var(--text-secondary);
+    padding: 6px 0;
+    border-bottom: 0.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .reframe-list li:last-child { border-bottom: none; }
+  .reframe-list li .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--indigo-300);
+  }
+  .reframe-list.new li .dot { background: var(--amber-400); }
+
+  /* AUDIENCE PANEL */
+  .audience-panel {
+    background: var(--indigo-900);
+    padding: 60px 48px;
+  }
+  .audience-panel .section-label { color: var(--gold); }
+  .audience-panel .section-title { color: #ffffff; }
+  .audience-panel .section-title em { color: var(--gold-light); }
+  .audience-panel .section-intro { color: rgba(255,255,255,0.55); }
+
+  .audience-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+  .audience-card {
+    border-radius: 12px;
+    padding: 28px 24px;
+    position: relative;
+  }
+  .audience-card.primary {
+    background: rgba(255,255,255,0.05);
+    border: 0.5px solid rgba(255,255,255,0.15);
+  }
+  .audience-card.secondary {
+    background: rgba(201,151,58,0.08);
+    border: 0.5px solid rgba(201,151,58,0.25);
+  }
+  .audience-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 14px;
+    letter-spacing: 0.04em;
+  }
+  .audience-card.primary .audience-badge {
+    background: rgba(92,92,191,0.25);
+    color: #b0b0ef;
+  }
+  .audience-card.secondary .audience-badge {
+    background: rgba(201,151,58,0.2);
+    color: var(--gold-light);
+  }
+  .audience-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: #ffffff;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .audience-card p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+  .audience-card ul {
+    list-style: none;
+  }
+  .audience-card ul li {
+    font-size: 12px;
+    color: rgba(255,255,255,0.65);
+    padding: 5px 0;
+    border-bottom: 0.5px solid rgba(255,255,255,0.07);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+  }
+  .audience-card ul li:last-child { border-bottom: none; }
+  .audience-card ul li::before {
+    content: '→';
+    color: var(--gold);
+    flex-shrink: 0;
+    font-size: 11px;
+    margin-top: 1px;
+  }
+
+  .strategy-note {
+    background: rgba(201,151,58,0.1);
+    border: 0.5px solid rgba(201,151,58,0.3);
+    border-radius: 10px;
+    padding: 20px 24px;
+  }
+  .strategy-note p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+  }
+  .strategy-note strong { color: var(--gold-light); font-weight: 500; }
+
+  /* ROADMAP SECTION */
+  .roadmap {
+    background: var(--surface);
+    padding: 60px 48px;
+  }
+  .phase-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 40px;
+    border-bottom: 0.5px solid var(--border);
+    padding-bottom: 0;
+  }
+  .phase-tab {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 10px 18px;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+    position: relative;
+    bottom: -0.5px;
+  }
+  .phase-tab:hover { color: var(--indigo-700); }
+  .phase-tab.active {
+    color: var(--indigo-800);
+    border-bottom: 2px solid var(--indigo-700);
+    background: var(--indigo-50);
+  }
+  .phase-content { display: none; }
+  .phase-content.active { display: block; }
+
+  .phase-header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: start;
+    gap: 20px;
+    margin-bottom: 32px;
+    padding: 28px 28px;
+    background: var(--indigo-50);
+    border-radius: 12px;
+    border: 0.5px solid var(--border);
+  }
+  .phase-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    color: var(--indigo-300);
+    line-height: 1;
+  }
+  .phase-meta h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--indigo-900);
+    margin-bottom: 4px;
+  }
+  .phase-meta h2 em { font-style: italic; color: var(--indigo-500); }
+  .phase-meta p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 540px;
+  }
+  .phase-focus {
+    text-align: right;
+  }
+  .phase-focus-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .phase-focus-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 14px;
+    background: var(--indigo-900);
+    color: var(--gold-light);
+    border-radius: 99px;
+    letter-spacing: 0.02em;
+  }
+
+  .actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .action-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 18px;
+    position: relative;
+  }
+  .action-card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .action-tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 99px;
+  }
+  .tag-dmv    { background: #e8e8f8; color: #3030a0; }
+  .tag-brand  { background: #fff3e0; color: #b36200; }
+  .tag-nat    { background: #e6f4ea; color: #1e6e35; }
+  .tag-ops    { background: #fdf2ee; color: #a03020; }
+  .tag-bhpc   { background: #f3e8ff; color: #6030a0; }
+  .action-card h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--indigo-900);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .action-card p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+  .action-card .check {
+    position: absolute;
+    top: 16px; right: 16px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-strong);
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .action-card .check:hover { border-color: var(--indigo-500); }
+  .action-card.done .check {
+    background: var(--indigo-500);
+    border-color: var(--indigo-500);
+  }
+  .action-card.done .check::after {
+    content: '✓';
+    display: block;
+    text-align: center;
+    font-size: 10px;
+    color: white;
+    line-height: 16px;
+  }
+  .action-card.done { opacity: 0.55; }
+
+  .phase-milestone {
+    background: var(--indigo-900);
+    border-radius: 10px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .milestone-icon {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: rgba(201,151,58,0.15);
+    border: 0.5px solid rgba(201,151,58,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .phase-milestone h4 {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 4px;
+  }
+  .phase-milestone p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.6;
+  }
+
+  /* MARKET TABLE */
+  .market-section {
+    background: var(--surface-2);
+    padding: 60px 48px;
+  }
+  .market-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .market-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .market-card-head {
+    padding: 16px 20px;
+    border-bottom: 0.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .market-card-head h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--indigo-900);
+  }
+  .market-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .market-card-body {
+    padding: 16px 20px;
+  }
+  .market-card-body ul { list-style: none; }
+  .market-card-body ul li {
+    font-size: 12px;
+    color: var(--text-secondary);
+    padding: 5px 0;
+    border-bottom: 0.5px solid var(--border);
+    display: flex;
+    gap: 8px;
+    line-height: 1.5;
+  }
+  .market-card-body ul li:last-child { border-bottom: none; }
+  .market-card-body ul li::before {
+    content: '—';
+    color: var(--text-muted);
+    flex-shrink: 0;
+    font-size: 11px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--indigo-900);
+    padding: 40px 48px;
+    text-align: center;
+    border-top: 0.5px solid rgba(255,255,255,0.06);
+  }
+  footer .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  footer p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.03em;
+  }
+
+  @media (max-width: 720px) {
+    .hero, .positioning, .audience-panel, .roadmap, .market-section { padding: 40px 24px; }
+    .audience-grid { grid-template-columns: 1fr; }
+    .reframe-box { grid-template-columns: 1fr; gap: 20px; }
+    .phase-header { grid-template-columns: 1fr; }
+    .phase-focus { text-align: left; }
+    footer { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">BHP Collective · C.R.E.A.T.E. Moments</div>
+  <h1>I/O and Business Consulting<br><em>Growth Roadmap</em></h1>
+  <p class="hero-sub">A strategic 18-month plan for entering the DMV consulting market, securing national engagements, and building an authoritative platform rooted in behavioral health, organizational science, and liberation-centered practice.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">I/O Psychology</span>
+    <span class="hero-tag">Business Consulting</span>
+    <span class="hero-tag">DMV Market</span>
+    <span class="hero-tag">National Platform</span>
+    <span class="hero-tag">Workforce Belonging</span>
+    <span class="hero-tag">Culturally Intelligent Leadership</span>
+    <span class="hero-tag">PhD-Level Practice</span>
+  </div>
+</section>
+
+<!-- POSITIONING -->
+<section class="positioning">
+  <div class="section-label">Your Competitive Position</div>
+  <h2 class="section-title">A combination that is <em>genuinely rare</em></h2>
+  <p class="section-intro">Most I/O consultants cannot diagnose organizational pathology at a clinical depth. Most clinical practitioners have no training in workforce systems or organizational behavior. You sit at the exact intersection of both, with a third layer of liberation-centered practice that no standard consulting firm offers.</p>
+
+  <div class="diff-grid">
+    <div class="diff-card">
+      <div class="diff-icon">🧠</div>
+      <h3>Clinical + Organizational Depth</h3>
+      <p>Your clinical training means you can assess collective trauma, systemic stress, leadership attachment patterns, and organizational grief in ways I/O-only consultants simply cannot. That is a billable differentiation.</p>
+    </div>
+    <div class="diff-card amber">
+      <div class="diff-icon">🏛️</div>
+      <h3>Existing Operational Platform</h3>
+      <p>BHP Collective is not a solo practice in a side hustle. You run a multi-arm behavioral health organization. That signals capacity, systems thinking, and operational credibility to enterprise buyers.</p>
+    </div>
+    <div class="diff-card coral">
+      <div class="diff-icon">📚</div>
+      <h3>Proven CE Delivery</h3>
+      <p>A completed four-part continuing education series for CTSA under C.R.E.A.T.E. Moments is direct evidence you can design and execute at scale. National conference programmers want to see exactly this.</p>
+    </div>
+    <div class="diff-card gold">
+      <div class="diff-icon">🎓</div>
+      <h3>Academic Practitioner Identity</h3>
+      <p>Teaching at the doctoral level while running a practice while consulting places you in a rare category. Organizations that want evidence-based approaches pay a premium for this profile.</p>
+    </div>
+  </div>
+
+  <div class="reframe-box">
+    <div>
+      <h3>Language to retire</h3>
+      <ul class="reframe-list">
+        <li><span class="dot"></span>DEI / D&I consulting</li>
+        <li><span class="dot"></span>JEDI framework (external-facing)</li>
+        <li><span class="dot"></span>Diversity trainer</li>
+        <li><span class="dot"></span>Cultural competence</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Language to adopt</h3>
+      <ul class="reframe-list new">
+        <li><span class="dot"></span>Workforce belonging and psychological safety</li>
+        <li><span class="dot"></span>Culturally intelligent leadership</li>
+        <li><span class="dot"></span>Equitable talent and organizational systems</li>
+        <li><span class="dot"></span>Organizational resilience and human-centered design</li>
+        <li><span class="dot"></span>Behavioral health and workforce strategy</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCE -->
+<section class="audience-panel">
+  <div class="section-label">Audience Intelligence</div>
+  <h2 class="section-title">Who you are <em>already built for</em></h2>
+  <p class="section-intro">Your lived identity and organizational experience are not incidental to your consulting work. They are central to your market positioning with two of the most underserved and highest-demand buyer segments in the DMV and nationally.</p>
+
+  <div class="audience-grid">
+    <div class="audience-card primary">
+      <span class="audience-badge">Primary Audience</span>
+      <h3>Black Women 50+ in Leadership and Organizational Roles</h3>
+      <p>This audience is navigating late-career transitions, succession planning, legacy building, and the specific organizational toll of decades of code-switching, over-functioning, and invisible labor in institutional settings.</p>
+      <ul>
+        <li>Executive coaching and leadership sustainability framing</li>
+        <li>Succession, legacy, and mentorship architecture consulting</li>
+        <li>Organizational trauma-informed workplace strategy</li>
+        <li>Retreat and intensive formats resonate deeply with this group</li>
+        <li>Conferences: NBCSL, National Urban League, HBCU leadership convenings</li>
+        <li>Entry point: keynote or workshop at a Black women's leadership summit</li>
+      </ul>
+    </div>
+    <div class="audience-card secondary">
+      <span class="audience-badge">Primary Audience</span>
+      <h3>Black Queer Cisgender Women 35+ in Clinical, Academic, and Corporate Settings</h3>
+      <p>This audience is often the only one in the room, navigating intersecting marginalizations in settings that have not been designed to retain or support them. Your lived and clinical lens here is irreplaceable.</p>
+      <ul>
+        <li>Retention and belonging consulting for organizations wanting to stop losing this talent</li>
+        <li>Psychological safety audits with an intersectional lens</li>
+        <li>Brave space facilitation and courageous leadership development</li>
+        <li>CE and training for organizations in healthcare, higher ed, and behavioral health</li>
+        <li>Conferences: ABPSI, APA Div. 45, Creating Change, NASW national</li>
+        <li>Entry point: publication or CE session that names the intersection directly</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="strategy-note">
+    <p><strong>Strategic note:</strong> The organizations that most need to serve and retain these populations (healthcare systems, HBCUs, federal agencies, behavioral health organizations, foundations) are also the organizations most likely to hire a consultant who shares and deeply understands these identities. You do not need to dilute your positioning to attract enterprise clients. You need to find the enterprise clients who are already trying to solve this problem and are failing because they lack your expertise.</p>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="roadmap">
+  <div class="section-label">Strategic Roadmap</div>
+  <h2 class="section-title">18 months, six phases, <em>clear actions</em></h2>
+  <p class="section-intro">Each phase builds on the last. Click any circle to mark an action complete. Phases are not strictly sequential — several tracks run in parallel.</p>
+
+  <div class="phase-tabs">
+    <button class="phase-tab active" onclick="showPhase('p30')">30 Days</button>
+    <button class="phase-tab" onclick="showPhase('p60')">60 Days</button>
+    <button class="phase-tab" onclick="showPhase('p90')">90 Days</button>
+    <button class="phase-tab" onclick="showPhase('p6m')">6 Months</button>
+    <button class="phase-tab" onclick="showPhase('p12m')">12 Months</button>
+    <button class="phase-tab" onclick="showPhase('p18m')">18 Months</button>
+  </div>
+
+  <!-- 30 DAYS -->
+  <div class="phase-content active" id="p30">
+    <div class="phase-header">
+      <div class="phase-number">01</div>
+      <div class="phase-meta">
+        <h2>Days 1 to 30 — <em>Foundation and Clarity</em></h2>
+        <p>This phase is entirely internal. You are not pitching anyone yet. You are getting your house in order so that when you do show up, you show up with authority and precision. The temptation to skip this phase is real. Resist it.</p>
+      </div>
+      <div class="phase-focus">
+        <div class="phase-focus-label">Core focus</div>
+        <div class="phase-focus-tag">Positioning</div>
+      </div>
+    </div>
+    <div class="actions-grid">
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-brand">Brand</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Draft your one-page consulting positioning statement</h4>
+        <p>Who you serve, what problem you solve, what makes you different from any other PhD-level consultant, and what results clients can expect. This is internal first. It will evolve.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-brand">Brand</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Map your two primary audience segments to specific buyer types</h4>
+        <p>For each audience (50+ Black cisgender women, 35+ Black queer cisgender women), identify three to five organizational types that employ, serve, or want to retain them and therefore would pay for your expertise.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-ops">Ops</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Identify your two anchor service offerings</h4>
+        <p>Pick exactly two. Not six. Two. A half-day organizational assessment and a leadership cohort series are strong anchors. Define scope, deliverables, and price range for each before you talk to anyone.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-dmv">DMV</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Research and list ten target DMV organizations</h4>
+        <p>Include: two federal contractors, two healthcare systems, two HBCUs or university systems, two foundations or nonprofits, two mid-market firms in Baltimore or Harford County. For each, identify a real decision-maker name if possible.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-bhpc">BHPC</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Register for SAM.gov and identify relevant NAICS codes</h4>
+        <p>Free registration that unlocks the federal subcontracting market. Relevant codes include 541611 (management consulting), 541618 (other management consulting), and 611430 (professional development training).</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-brand">Brand</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Audit your LinkedIn profile for consulting positioning</h4>
+        <p>Your headline, about section, and featured posts should speak to organizational buyers, not just clinical referral sources. These are different audiences with different decision criteria.</p>
+      </div>
+    </div>
+    <div class="phase-milestone">
+      <div class="milestone-icon">🏁</div>
+      <div>
+        <h4>30-day milestone</h4>
+        <p>You leave this phase knowing exactly who you serve, what you offer, and how to talk about it. You have a target list and a SAM.gov registration in process. Nothing external has launched yet and that is intentional.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 60 DAYS -->
+  <div class="phase-content" id="p60">
+    <div class="phase-header">
+      <div class="phase-number">02</div>
+      <div class="phase-meta">
+        <h2>Days 31 to 60 — <em>Warm Outreach and Visibility Seeding</em></h2>
+        <p>Now you begin showing up in the right rooms. This phase is about strategic relationship-building and positioning yourself as a thought leader before you pitch anything. Warm is always faster than cold.</p>
+      </div>
+      <div class="phase-focus">
+        <div class="phase-focus-label">Core focus</div>
+        <div class="phase-focus-tag">Relationships</div>
+      </div>
+    </div>
+    <div class="actions-grid">
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-dmv">DMV</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Join DC SHRM and Maryland SHRM as a practitioner member</h4>
+        <p>Attend one event in each. Your goal is not to sell. Your goal is to listen to what HR and organizational leaders in the DMV say they cannot solve. That intel shapes your pitch language.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-brand">Brand</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Publish your first LinkedIn thought leadership article</h4>
+        <p>Write about the clinical-meets-organizational gap. Title it something like "What workforce consultants miss that a clinical psychologist would catch." This positions you at an intersection nobody else is naming.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-dmv">DMV</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Reach out to five warm contacts for informational conversations</h4>
+        <p>These are people who already know you and work inside your target organizations or networks. You are not asking for business. You are asking for fifteen minutes to share what you are building and get their honest read on the market.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-nat">National</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Research SIOP Annual Conference proposal process and deadlines</h4>
+        <p>The Society for Industrial-Organizational Psychology is your highest-return national conference. Proposals are typically due several months in advance. Get on the timeline now even if the conference is a year away.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-bhpc">BHPC</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Create a consulting services one-pager using BHPC branding</h4>
+        <p>This is a PDF or designed document you can share digitally. It covers your two anchor offerings, your credentials, and a clear call to action. Not a full website, not a brochure. One page, sent as a leave-behind.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-nat">National</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Identify three national conferences where you belong on the stage</h4>
+        <p>Beyond SIOP: APA Division 14 (I/O), APA Division 45 (multicultural), ATD International Conference, ABPSI national conference, and Creating Change are all strong matches for your expertise and audiences.</p>
+      </div>
+    </div>
+    <div class="phase-milestone">
+      <div class="milestone-icon">🤝</div>
+      <div>
+        <h4>60-day milestone</h4>
+        <p>You are in at least two professional membership networks. You have one published thought leadership piece. You have a one-pager that can be shared. You have had at least five real conversations with people inside your target market.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 90 DAYS -->
+  <div class="phase-content" id="p90">
+    <div class="phase-header">
+      <div class="phase-number">03</div>
+      <div class="phase-meta">
+        <h2>Days 61 to 90 — <em>First Engagements and Proposal Practice</em></h2>
+        <p>This is where you begin making direct moves. Your first engagements may be low-fee or even pro bono, and that is a strategic choice, not a failure. They exist to generate testimonials, case studies, and referrals.</p>
+      </div>
+      <div class="phase-focus">
+        <div class="phase-focus-label">Core focus</div>
+        <div class="phase-focus-tag">First Clients</div>
+      </div>
+    </div>
+    <div class="actions-grid">
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-dmv">DMV</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Pitch a workshop or lunch-and-learn to one DMV organization</h4>
+        <p>This can be a SHRM chapter event, a nonprofit, an HBCU department, or a healthcare system training. Frame it around psychological safety or leadership resilience. The goal is a testimonial and a room full of future referral sources.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-nat">National</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Submit at least one conference presentation proposal</h4>
+        <p>Use your C.R.E.A.T.E. Moments CE series as proof of concept. A proposal that says "I have already delivered a four-part CE series on this topic" is a much stronger submission than a purely theoretical pitch.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-brand">Brand</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Write your second thought leadership piece, more specific than the first</h4>
+        <p>Focus on one of your two primary audiences. For example: "What organizations miss about retaining Black women in senior leadership" or "The invisible cost of psychological unsafety in behavioral health settings."</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-ops">Ops</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Develop a standard consulting proposal template</h4>
+        <p>You should not be writing proposals from scratch. Build a template that includes: problem framing, proposed approach, your credentials, deliverables, timeline, investment, and terms. This saves hours on every subsequent proposal.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-dmv">DMV</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Identify two to three large DMV firms as subcontracting targets</h4>
+        <p>Booz Allen Hamilton, ICF International, Leidos, and MITRE all operate in the behavioral science and workforce consulting space and regularly use credentialed subcontractors. Find their vendor diversity or subcontracting portals.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-bhpc">BHPC</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Add a consulting services section to the BHPC website</h4>
+        <p>Even a simple page with your two anchor offerings, your credentials, and a contact form is enough. Organizational buyers will look you up. You need something there that speaks to them, not just clinical referral sources.</p>
+      </div>
+    </div>
+    <div class="phase-milestone">
+      <div class="milestone-icon">⚡</div>
+      <div>
+        <h4>90-day milestone</h4>
+        <p>You have pitched at least one local engagement. You have submitted at least one national conference proposal. You have a consulting proposal template and a website presence. The machine is running.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6 MONTHS -->
+  <div class="phase-content" id="p6m">
+    <div class="phase-header">
+      <div class="phase-number">04</div>
+      <div class="phase-meta">
+        <h2>Months 4 to 6 — <em>Pipeline Building and Market Proof</em></h2>
+        <p>By now you have had at least one real engagement and are building referral momentum. This phase is about systematizing what is working and beginning to generate inbound interest instead of only outbound effort.</p>
+      </div>
+      <div class="phase-focus">
+        <div class="phase-focus-label">Core focus</div>
+        <div class="phase-focus-tag">Pipeline + Proof</div>
+      </div>
+    </div>
+    <div class="actions-grid">
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-ops">Ops</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Collect and document your first testimonials and case language</h4>
+        <p>After every engagement, request a short written testimonial and permission to write a brief case study. You do not need to share client names, only outcomes. This becomes your evidence base for future proposals.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-nat">National</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Submit a practitioner-facing article to HR Dive, ATD, or SHRM publications</h4>
+        <p>These publications reach exactly the HR professionals, talent leaders, and organizational development practitioners who will either hire you directly or refer you to someone who will. Target 800 to 1200 words on a problem you solve.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-dmv">DMV</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Initiate conversations with two to three subcontracting firms</h4>
+        <p>With SAM.gov complete and your one-pager ready, begin formal outreach to vendor diversity contacts at Booz Allen, ICF, or similar. These relationships take time to convert but the pipeline value is significant.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-brand">Brand</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Begin building a simple email list of organizational contacts</h4>
+        <p>Every workshop attendee, informational conversation, and conference connection goes on this list. A quarterly email with one insight, one resource, and one offering keeps you top of mind without being salesy.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-dmv">DMV</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Explore a formal partnership or referral arrangement with one DMV organization</h4>
+        <p>Think: an HBCU clinical training program, a behavioral health association, or a workforce development nonprofit. These partnerships generate credibility, warm referrals, and shared speaking opportunities.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-bhpc">BHPC</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Set a consulting revenue target for the second half of the year</h4>
+        <p>You need a number to work toward. Even a modest target like three engagements at a defined floor rate creates the structure that makes business development a real priority rather than a background intention.</p>
+      </div>
+    </div>
+    <div class="phase-milestone">
+      <div class="milestone-icon">📈</div>
+      <div>
+        <h4>6-month milestone</h4>
+        <p>You have at least two completed engagements with documented outcomes. You have a published national article. You are in active conversations with at least one subcontracting firm. You have a defined revenue target for the next six months.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12 MONTHS -->
+  <div class="phase-content" id="p12m">
+    <div class="phase-header">
+      <div class="phase-number">05</div>
+      <div class="phase-meta">
+        <h2>Months 7 to 12 — <em>Authority Consolidation and National Entry</em></h2>
+        <p>The second half of year one is where you consolidate your regional reputation and begin making your national moves. At least one fly-out opportunity is the target. You achieve this by being visibly expert in a specific intersection that cannot easily be found elsewhere.</p>
+      </div>
+      <div class="phase-focus">
+        <div class="phase-focus-label">Core focus</div>
+        <div class="phase-focus-tag">National Visibility</div>
+      </div>
+    </div>
+    <div class="actions-grid">
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-nat">National</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Present at a national conference (SIOP, APA, ATD, ABPSI, or NASW)</h4>
+        <p>This is the single highest-leverage activity for generating fly-out consulting opportunities. Every person in that room is a potential referral source. Your bio and session abstract live in the program indefinitely.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-nat">National</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Develop and price a retreat or intensive consulting format</h4>
+        <p>Full-day or multi-day intensives for leadership teams command significantly higher fees and naturally involve travel. A half-day assessment that leads to a two-day team intensive is a natural upsell path.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-brand">Brand</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Pitch a Psychology Today column or guest column in a national publication</h4>
+        <p>Psychology Today has a practitioner contributor program. A bylined column on topics like organizational grief, the cost of code-switching on cognitive performance, or leadership sustainability for women of color drives inbound inquiries from organizational buyers.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-ops">Ops</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Build a formal speaker kit and consulting portfolio document</h4>
+        <p>A speaker kit includes your bio in three lengths, a professional headshot, your speaking topics with one-paragraph descriptions, and your past speaking engagements. National event coordinators require this before booking.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-dmv">DMV</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Pursue a subcontracting agreement with at least one federal contractor</h4>
+        <p>With six months of engagements, testimonials, SAM.gov registration, and a credentialed one-pager, you now have what you need to formally onboard as a subcontractor. This can generate consistent project-based income alongside direct client work.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-bhpc">BHPC</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Evaluate whether to hire a part-time business development support person</h4>
+        <p>At the twelve-month mark, if consulting revenue is growing, the bottleneck shifts from building the pipeline to working it. A part-time VA or BD coordinator frees you to do the actual consulting work rather than the administrative pipeline management.</p>
+      </div>
+    </div>
+    <div class="phase-milestone">
+      <div class="milestone-icon">✈️</div>
+      <div>
+        <h4>12-month milestone</h4>
+        <p>You have presented nationally at least once. You have a completed speaker kit. You have at least one subcontracting relationship active or in contracting. You have a body of documented work (testimonials, case language, published articles) that functions as a portfolio. Your first fly-out opportunity has either happened or is booked.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 18 MONTHS -->
+  <div class="phase-content" id="p18m">
+    <div class="phase-header">
+      <div class="phase-number">06</div>
+      <div class="phase-meta">
+        <h2>Months 13 to 18 — <em>Scaling, Systematizing, and Choosing</em></h2>
+        <p>At eighteen months you will have a real consulting track record and a decision to make: do you grow this into a significant revenue line of BHP Collective, or do you keep it as a high-value boutique practice that supplements your clinical and academic work? Both are valid. The clarity comes from having actually done the work.</p>
+      </div>
+      <div class="phase-focus">
+        <div class="phase-focus-label">Core focus</div>
+        <div class="phase-focus-tag">Scale + Strategy</div>
+      </div>
+    </div>
+    <div class="actions-grid">
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-ops">Ops</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Define and document your signature consulting methodology</h4>
+        <p>By now you have delivered enough engagements to know what you actually do and how it works. Name your approach. Document the framework. A named methodology (not just "consulting") commands higher fees and makes you more referable.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-nat">National</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Submit a book proposal or pursue a peer-reviewed publication</h4>
+        <p>A published book or peer-reviewed article is the single most powerful credential multiplier for consulting at the national level. The topic is already clear: the clinical-organizational intersection for organizations serving or employing Black women.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-nat">National</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Pursue at least two out-of-market fly-out engagements in year two</h4>
+        <p>With a national conference presentation, a speaker kit, and a body of work behind you, you now actively pitch to organizations outside the DMV. Target organizations in Atlanta, Chicago, Houston, and Los Angeles where your two primary audiences have dense concentrations.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-brand">Brand</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Explore a consulting-specific offering under the C.R.E.A.T.E. Moments brand</h4>
+        <p>C.R.E.A.T.E. Moments already has CE approval infrastructure. A branded organizational consulting track under that umbrella, separate from the clinical BHC brand, may create cleaner market positioning for enterprise buyers.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-dmv">DMV</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Establish an advisory board of five to seven people in your target markets</h4>
+        <p>These are not clients. They are trusted colleagues, organizational leaders, and practitioners who can offer market intelligence, introductions, and honest feedback on your positioning as you scale. This structure also signals maturity to enterprise buyers.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-header"><span class="action-tag tag-bhpc">BHPC</span></div>
+        <div class="check" onclick="toggleDone(this.parentElement)"></div>
+        <h4>Conduct an eighteen-month revenue and impact audit across all consulting activities</h4>
+        <p>What engagements generated the best fees? What generated the best referrals? What took the most energy for the least return? This audit shapes your year-two focus and determines whether to expand, systematize, or prune your consulting portfolio.</p>
+      </div>
+    </div>
+    <div class="phase-milestone">
+      <div class="milestone-icon">🌐</div>
+      <div>
+        <h4>18-month milestone</h4>
+        <p>You have a named methodology, a speaker kit, at least two national presentations, at least one fly-out engagement, and a documented body of work. You have made a clear strategic decision about the future of your consulting practice and you have the data to back that decision up.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET INTELLIGENCE -->
+<section class="market-section">
+  <div class="section-label">Market Intelligence</div>
+  <h2 class="section-title">Where to show up, <em>who to know</em></h2>
+  <p class="section-intro" style="max-width: 700px; font-size: 15px; color: var(--text-secondary); line-height: 1.75; margin-bottom: 0;">The DMV and national market entry points that align specifically with your positioning, audiences, and expertise.</p>
+
+  <div class="market-grid">
+    <div class="market-card">
+      <div class="market-card-head">
+        <div class="market-dot" style="background: #3030a0;"></div>
+        <h3>DMV Membership Organizations</h3>
+      </div>
+      <div class="market-card-body">
+        <ul>
+          <li>DC SHRM and Maryland SHRM chapters</li>
+          <li>Maryland Chamber of Commerce</li>
+          <li>National Association of Black Women in Construction (DMV chapter)</li>
+          <li>NAWBO Maryland (National Assoc. of Women Business Owners)</li>
+          <li>Maryland Nonprofits Association</li>
+          <li>Baltimore or Harford County Chamber events</li>
+        </ul>
+      </div>
+    </div>
+    <div class="market-card">
+      <div class="market-card-head">
+        <div class="market-dot" style="background: #e07b00;"></div>
+        <h3>National Conferences (Speaking Targets)</h3>
+      </div>
+      <div class="market-card-body">
+        <ul>
+          <li>SIOP Annual Conference (I/O Psychology)</li>
+          <li>APA Division 14 (I/O) and Division 45 (Multicultural)</li>
+          <li>ABPSI National Conference (Black psychologists)</li>
+          <li>ATD International Conference (talent development)</li>
+          <li>SHRM Annual Conference</li>
+          <li>Creating Change Conference (LGBTQ+ leadership)</li>
+          <li>NASW National Conference</li>
+        </ul>
+      </div>
+    </div>
+    <div class="market-card">
+      <div class="market-card-head">
+        <div class="market-dot" style="background: #1e6e35;"></div>
+        <h3>Federal and Subcontracting Pipeline</h3>
+      </div>
+      <div class="market-card-body">
+        <ul>
+          <li>SAM.gov registration (NAICS 541611, 541618, 611430)</li>
+          <li>Booz Allen Hamilton vendor diversity portal</li>
+          <li>ICF International subcontracting program</li>
+          <li>Leidos behavioral science consulting division</li>
+          <li>MITRE Corporation (workforce science)</li>
+          <li>USAID, HHS, DoD organizational development contracts</li>
+        </ul>
+      </div>
+    </div>
+    <div class="market-card">
+      <div class="market-card-head">
+        <div class="market-dot" style="background: #a03020;"></div>
+        <h3>Publications and Visibility Channels</h3>
+      </div>
+      <div class="market-card-body">
+        <ul>
+          <li>Psychology Today practitioner contributor program</li>
+          <li>SHRM All Things Work publication</li>
+          <li>HR Dive and Workforce magazine guest columns</li>
+          <li>ATD TD magazine (talent development)</li>
+          <li>Journal of Black Psychology (peer review)</li>
+          <li>LinkedIn newsletters (organic audience building)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">BHP Collective · C.R.E.A.T.E. Moments</div>
+  <p>Dr. Donica J. Harper, PhD, LCPC — I/O and Business Consulting Growth Roadmap</p>
+</footer>
+
+<script>
+function showPhase(id) {
+  document.querySelectorAll('.phase-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.phase-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const tabs = { p30: 0, p60: 1, p90: 2, p6m: 3, p12m: 4, p18m: 5 };
+  document.querySelectorAll('.phase-tab')[tabs[id]].classList.add('active');
+}
+
+function toggleDone(card) {
+  card.classList.toggle('done');
+}
+</script>
+</body>
+</html>
